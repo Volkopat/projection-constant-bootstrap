@@ -1,5 +1,7 @@
 # projection-constant-bootstrap
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24732019.svg)](https://doi.org/10.5281/zenodo.24732019)
+
 A quadratic inequality between the absolute projection constant of a finite-dimensional real normed space and its
 Banach–Mazur distance to ℓ∞ⁿ, with a Lean 4 proof and a short paper.
 
@@ -75,11 +77,13 @@ Use the "Cite this repository" button, or:
   title        = {A quadratic inequality between the projection constant and the {B}anach--{M}azur distance to $\ell_\infty^n$},
   year         = {2026},
   howpublished = {Preprint and Lean 4 formalization},
-  url          = {https://github.com/Volkopat/projection-constant-bootstrap}
+  doi          = {10.5281/zenodo.24732019},
+  url          = {https://doi.org/10.5281/zenodo.24732019}
 }
 ```
 
-A DOI will be added here once the first release is archived on Zenodo.
+DOI for all versions: [10.5281/zenodo.24732019](https://doi.org/10.5281/zenodo.24732019). DOI for release v1.0.0:
+[10.5281/zenodo.24732020](https://doi.org/10.5281/zenodo.24732020).
 
 ## Authors and how the result was produced
 

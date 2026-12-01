@@ -13,6 +13,14 @@ type: software
 version: "1.0.0"
 date-released: 2026-12-01
 license: Apache-2.0
+doi: "10.5281/zenodo.24732019"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24732019"
+    description: "All versions (Zenodo concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.24732020"
+    description: "Release v1.0.0"
 repository-code: "https://github.com/Volkopat/projection-constant-bootstrap"
 url: "https://github.com/Volkopat/projection-constant-bootstrap"
 keywords:
@@ -33,5 +41,6 @@ preferred-citation:
     - name: "Claude (AI system, Anthropic)"
   year: 2026
   month: 12
-  url: "https://github.com/Volkopat/projection-constant-bootstrap"
+  doi: "10.5281/zenodo.24732019"
+  url: "https://doi.org/10.5281/zenodo.24732019"
   notes: "Preprint, with a Lean 4 formalization."
