@@ -71,7 +71,7 @@ Use the "Cite this repository" button, or:
 
 ```bibtex
 @misc{patil2026projection,
-  author       = {Patil, D.},
+  author       = {Patil, D. and {Gemini} and {Claude}},
   title        = {A quadratic inequality between the projection constant and the {B}anach--{M}azur distance to $\ell_\infty^n$},
   year         = {2026},
   howpublished = {Preprint and Lean 4 formalization},
@@ -81,13 +81,19 @@ Use the "Cite this repository" button, or:
 
 A DOI will be added here once the first release is archived on Zenodo.
 
-## How the result was produced
+## Authors and how the result was produced
 
-The inequality, its proof and the Lean formalization were produced by an AI agent (Google Gemini, run through the
-Antigravity agent) operated by the author. A second AI system (Claude, Anthropic) independently re-checked the Lean
-file, ran the controls listed above, compared the statements with the cited papers, and drafted the paper from the
-Lean proof. No human mathematician has refereed the argument beyond the machine check. The author directed the work
-and is responsible for the contents of this repository.
+Authors: D. Patil, Gemini (AI system, Google), Claude (AI system, Anthropic).
+
+The inequality, its proof and the Lean formalization were produced by Gemini, run through the Antigravity agent and
+operated by D. Patil. Claude independently re-checked the Lean file, ran the controls listed above, compared the
+statements with the cited papers, and wrote the paper from the Lean proof. D. Patil posed the task, operated both
+systems and directed the work.
+
+The two AI systems are listed as authors because the mathematics and the text are theirs, and D. Patil does not wish
+to claim credit for them. An AI system cannot take responsibility for a paper: D. Patil is responsible for the
+contents of this repository and is the person to contact. No human mathematician has refereed the argument beyond
+the machine check.
 
 ## Licence
 

@@ -20,6 +20,12 @@
 
 \title[Projection constant and distance to $\ell_\infty^n$]{A quadratic inequality between the projection constant and the Banach--Mazur distance to $\ell_\infty^n$}
 \author{D. Patil}
+\thanks{D. Patil: ORCID \href{https://orcid.org/0009-0003-6878-1712}{0009-0003-6878-1712}.}
+\author{Gemini}
+\author{Claude}
+\thanks{Gemini (Google) and Claude (Anthropic) are AI systems. They are listed as authors at the request of the first
+author, to record that they produced the proof, the formalization and the exposition. An AI system cannot take
+responsibility for a paper; that responsibility rests with the first author. See the declaration at the end.}
 \date{1 December 2026}
 
 \begin{document}
@@ -35,7 +41,8 @@ estimate of Zippin and Bernau, the inequality gives $D\le 1+2\eps+9\eps^2$ for a
 dependence on the dimension; since $D\ge 1+\eps$ always, this shows that the stability of $\linf{n}$ under small
 projection constants is of linear order in the real case, a question left open by Kobos. The inequality for
 subspaces of $\linf{N}$ and its elementary consequences have been formalized and checked in Lean~4 with Mathlib.
-The argument was found by an AI system; see the declaration at the end.
+The argument was found, formalized and written up by the two AI systems listed as authors; see the
+declaration at the end.
 \end{abstract}
 
 \maketitle
@@ -310,12 +317,16 @@ themselves. The Lean file, the exact versions used and instructions for re-check
 
 \section*{AI declaration}
 
-The inequality, its proof and the Lean formalization were produced by an AI agent (Google Gemini, run through the
-Antigravity agent) operated by the author, working from the formal statement of the conjecture of \cite{dl}. A second
-AI system (Claude, Anthropic) independently re-checked the Lean file against the official statement, ran negative
-controls and a numerical test, compared the statements with the sources \cite{dl,kobos}, and drafted this exposition
-from the Lean proof. The author directed this work and is responsible for the text; no human mathematician has yet
-refereed the argument beyond the machine check described above.
+The inequality, its proof and the Lean formalization were produced by Gemini (Google), run through the Antigravity
+agent and operated by the first author, working from the formal statement of the conjecture of \cite{dl}. Claude
+(Anthropic; model Claude Fable~5.2) independently re-checked the Lean file against the official statement, ran negative
+controls and a numerical test, compared the statements with the sources \cite{dl,kobos}, and wrote this exposition
+from the Lean proof. The first author posed the task, operated both systems and directed the work.
+
+The two AI systems are listed as authors because the mathematics and the text are theirs, and the first author does
+not wish to claim credit for them. They cannot answer for the paper: the first author is responsible for its contents
+and is the person to contact. No human mathematician has yet refereed the argument beyond the machine check described
+above.
 
 \begin{thebibliography}{99}
 

@@ -2,11 +2,19 @@
   "title": "A quadratic inequality between the projection constant and the Banach-Mazur distance to l_infinity^n (preprint and Lean 4 formalization)",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "<p>For an n-dimensional real normed space with absolute projection constant &lambda; and Banach-Mazur distance D to &#8467;<sub>&infin;</sub><sup>n</sup>, if D &lt; 2 and D&lambda; &lt; 2 then &lambda;D<sup>2</sup> &minus; (2 + &lambda;)D + 2&lambda; &ge; 0. For &lambda; &lt; (2 + 4&radic;2)/7 this excludes an interval of distances; in particular a space within distance &radic;2 of &#8467;<sub>&infin;</sub><sup>n</sup> satisfies D &le; 1 + 2&epsilon; + 6&epsilon;<sup>2</sup> + O(&epsilon;<sup>3</sup>), &epsilon; = &lambda; &minus; 1. With the published Zippin-Bernau estimate this gives a dimension-free linear stability bound for small &epsilon;.</p><p>The record contains the preprint (PDF and LaTeX) and a Lean 4 file, checked with Mathlib, proving the inequality for subspaces of &#8467;<sub>&infin;</sub><sup>N</sup> and its elementary consequences. The conjecture of Der&#281;gowska and Lewandowska (arXiv:2610.06141) is not proved. The proofs were produced by AI agents operated by the author and checked by the Lean kernel; novelty has not been confirmed by a specialist.</p>",
+  "description": "<p>For an n-dimensional real normed space with absolute projection constant &lambda; and Banach-Mazur distance D to &#8467;<sub>&infin;</sub><sup>n</sup>, if D &lt; 2 and D&lambda; &lt; 2 then &lambda;D<sup>2</sup> &minus; (2 + &lambda;)D + 2&lambda; &ge; 0. For &lambda; &lt; (2 + 4&radic;2)/7 this excludes an interval of distances; in particular a space within distance &radic;2 of &#8467;<sub>&infin;</sub><sup>n</sup> satisfies D &le; 1 + 2&epsilon; + 6&epsilon;<sup>2</sup> + O(&epsilon;<sup>3</sup>), &epsilon; = &lambda; &minus; 1. With the published Zippin-Bernau estimate this gives a dimension-free linear stability bound for small &epsilon;.</p><p>The record contains the preprint (PDF and LaTeX) and a Lean 4 file, checked with Mathlib, proving the inequality for subspaces of &#8467;<sub>&infin;</sub><sup>N</sup> and its elementary consequences. The conjecture of Der&#281;gowska and Lewandowska (arXiv:2610.06141) is not proved.</p><p>Gemini (Google) and Claude (Anthropic) are AI systems. They are listed as authors at the request of the first author, to record that Gemini produced the proof and the formalization and Claude the independent check and the exposition. The first author operated both systems and is responsible for the contents. The argument has been checked by the Lean kernel but not refereed by a human mathematician, and novelty has not been confirmed by a specialist.</p>",
   "creators": [
     {
       "name": "Patil, D.",
       "orcid": "0009-0003-6878-1712"
+    },
+    {
+      "name": "Gemini",
+      "affiliation": "AI system, Google"
+    },
+    {
+      "name": "Claude",
+      "affiliation": "AI system, Anthropic"
     }
   ],
   "access_right": "open",
