@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite the preprint in this repository."
+title: "A quadratic inequality between the projection constant and the Banach-Mazur distance to l_infinity^n: preprint and Lean 4 formalization"
+abstract: "For an n-dimensional real normed space with absolute projection constant lambda and Banach-Mazur distance D to l_infinity^n, if D < 2 and D*lambda < 2 then lambda*D^2 - (2 + lambda)*D + 2*lambda >= 0. Consequences: an excluded interval of distances for lambda < (2 + 4*sqrt 2)/7, the bound D <= 1 + 2*eps + 6*eps^2 + O(eps^3) for spaces within distance sqrt 2 of l_infinity^n, and, with the Zippin-Bernau estimate, a dimension-free linear stability bound for small eps = lambda - 1. The inequality for subspaces of l_infinity^N is formalized in Lean 4 with Mathlib. The proofs were produced by AI agents operated by the author and checked by the Lean kernel."
+authors:
+  - family-names: Patil
+    given-names: D.
+    orcid: "https://orcid.org/0009-0003-6878-1712"
+    alias: Volkopat
+type: software
+version: "1.0.0"
+date-released: 2026-12-01
+license: Apache-2.0
+repository-code: "https://github.com/Volkopat/projection-constant-bootstrap"
+url: "https://github.com/Volkopat/projection-constant-bootstrap"
+keywords:
+  - projection constant
+  - Banach-Mazur distance
+  - finite-dimensional Banach spaces
+  - Lean 4
+  - Mathlib
+  - formal proof
+preferred-citation:
+  type: unpublished
+  title: "A quadratic inequality between the projection constant and the Banach-Mazur distance to l_infinity^n"
+  authors:
+    - family-names: Patil
+      given-names: D.
+      orcid: "https://orcid.org/0009-0003-6878-1712"
+  year: 2026
+  month: 12
+  url: "https://github.com/Volkopat/projection-constant-bootstrap"
+  notes: "Preprint, with a Lean 4 formalization."

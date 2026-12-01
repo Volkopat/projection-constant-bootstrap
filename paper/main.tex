@@ -1,0 +1,359 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\linf}[1]{\ell_\infty^{#1}}
+\newcommand{\Dm}{D_-}
+\newcommand{\Dp}{D_+}
+
+\title[Projection constant and distance to $\ell_\infty^n$]{A quadratic inequality between the projection constant and the Banach--Mazur distance to $\ell_\infty^n$}
+\author{D. Patil}
+\date{1 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $X$ be an $n$-dimensional real normed space with absolute projection constant $\lambda$ and Banach--Mazur
+distance $D$ to $\linf{n}$. We prove that if $D<2$ and $D\lambda<2$, then
+$\lambda D^2-(2+\lambda)D+2\lambda\ge 0$. For $\lambda<(2+4\sqrt2)/7\approx 1.0938$ this excludes an interval of
+values of $D$: either $D\le \Dm(\lambda)=1+2\eps+6\eps^2+O(\eps^3)$, where $\eps=\lambda-1$, or
+$D\ge \Dp(\lambda)>\sqrt2$. In particular, every such space with $D\le\sqrt2$ satisfies the bound
+$D\le\lambda/(4-3\lambda)$ conjectured by Der\k{e}gowska and Lewandowska, with room to spare. Combined with the
+estimate of Zippin and Bernau, the inequality gives $D\le 1+2\eps+9\eps^2$ for all $\eps\le 160^{-8}$, with no
+dependence on the dimension; since $D\ge 1+\eps$ always, this shows that the stability of $\linf{n}$ under small
+projection constants is of linear order in the real case, a question left open by Kobos. The inequality for
+subspaces of $\linf{N}$ and its elementary consequences have been formalized and checked in Lean~4 with Mathlib.
+The argument was found by an AI system; see the declaration at the end.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}
+
+All spaces are real. For a nonzero finite-dimensional subspace $V$ of a normed space $Z$, the relative projection
+constant is $\lambda(V,Z)=\inf\{\|P\| : P\colon Z\to V \text{ a projection onto } V\}$, and the absolute projection
+constant $\lambda(V)$ is the supremum of $\lambda(I(V),Z)$ over all isometric embeddings $I\colon V\to Z$. If
+$V\subset\linf{N}$, then $\lambda(V)=\lambda(V,\linf{N})$; see \cite{wojtaszczyk}. The Banach--Mazur distance between
+two spaces of the same dimension is $d(V,W)=\inf\{\|T\|\,\|T^{-1}\|\}$ over isomorphisms $T\colon V\to W$. Throughout,
+for an $n$-dimensional space $X$ we write
+\[
+\lambda=\lambda(X),\qquad D=d(X,\linf{n}),\qquad \eps=\lambda-1 .
+\]
+The injectivity of $\linf{n}$ gives $\lambda\le D$, and the classical theorem of Nachbin, Goodner and Kelley
+\cite{nachbin,goodner,kelley} states that $\lambda=1$ if and only if $D=1$.
+
+The quantitative form of this characterization is due to Zippin \cite{zippin1,zippin2,zippin3}: if $\lambda$ is close
+enough to $1$, then $D$ is close to $1$, independently of the dimension. An explicit estimate, attributed to Bernau
+\cite{bernau} and recorded in \cite{gkl} and \cite[Theorem~33.3]{ntj}, reads as follows (we quote it in the form given
+in \cite{kobos}): if $\lambda(X)\le 1+\eps$ with $0\le\eps<17^{-8}$, then
+\begin{equation}\label{eq:bernau}
+d(X,\linf{n})\le\frac{1+6\eps^{1/8}}{(1-6\eps^{1/8})(1-17\eps^{1/8})},
+\qquad\text{in particular } d(X,\linf{n})\le 1+64\,\eps^{1/8}\ \text{ for } \eps\le 34^{-8}.
+\end{equation}
+Two recent papers return to this problem. Der\k{e}gowska and Lewandowska \cite{dl} prove that every subspace
+$V\subset\linf{N}$ of codimension one or two with $\lambda(V)<4/3$ satisfies
+\begin{equation}\label{eq:dl}
+d(V,\linf{\dim V})\le\frac{\lambda(V)}{4-3\lambda(V)},
+\end{equation}
+and conjecture that \eqref{eq:dl} holds for every subspace of $\linf{N}$ with $\lambda(V)<4/3$, equivalently for
+every finite-dimensional space. The right-hand side is $1+4\eps+O(\eps^2)$. Kobos \cite{kobos} gives a short proof of the
+characterization and the estimate $d(X,\linf{n})<1+14(n\eps)^{1/3}$ for $0<\eps\le(2560n)^{-1}$, and remarks that
+the optimal order in the stability problem is not known: linear order is the best possible because
+$D\ge\lambda$, and it is not clear whether constants independent of $n$ can be achieved at that order.
+
+The purpose of this note is the following inequality and its consequences.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be an $n$-dimensional real normed space, $\lambda=\lambda(X)$ and $D=d(X,\linf{n})$. If $D<2$ and
+$D\lambda<2$, then
+\begin{equation}\label{eq:main}
+D\,(2-D\lambda)\le\lambda\,(2-D),
+\qquad\text{that is,}\qquad
+q_\lambda(D):=\lambda D^2-(2+\lambda)D+2\lambda\ \ge\ 0 .
+\end{equation}
+\end{theorem}
+
+The polynomial $q_\lambda$ has discriminant $\Delta(\lambda)=4+4\lambda-7\lambda^2$, which is positive exactly when
+$\lambda<\lambda^*:=(2+4\sqrt2)/7\approx1.0938$. For $1\le\lambda\le\lambda^*$ put
+\[
+D_\pm(\lambda)=\frac{2+\lambda\pm\sqrt{\Delta(\lambda)}}{2\lambda}.
+\]
+Then $\Dm(\lambda)=1+2\eps+6\eps^2+O(\eps^3)$ and $\Dp(\lambda)=2-4\eps+O(\eps^2)$ as $\eps\to0$.
+
+\begin{corollary}[A forbidden interval]\label{cor:gap}
+Let $1\le\lambda<\lambda^*$. Then $D\notin(\Dm(\lambda),\Dp(\lambda))$. Moreover $\Dp(\lambda)>\sqrt2$, so
+\[
+D\le\sqrt2\quad\Longrightarrow\quad D\le \Dm(\lambda).
+\]
+\end{corollary}
+
+\begin{corollary}[Explicit bounds]\label{cor:explicit}
+Let $1\le\lambda<\lambda^*$ and $D<\Dp(\lambda)$, for instance $D\le\sqrt2$. Then:
+\begin{enumerate}
+\item[(a)] $D\le\lambda/(4-3\lambda)$, with strict inequality if $\lambda>1$;
+\item[(b)] $D\le 1+3\eps$ if $\eps\le 1/13$;
+\item[(c)] $D\le 1+2\eps+9\eps^2$ if $\eps\le 1/20$.
+\end{enumerate}
+\end{corollary}
+
+Part (a) is the conjectured bound \eqref{eq:dl}, in every dimension and codimension, for spaces that are already known
+to be within distance $\sqrt2$ of $\linf{n}$ and have $\lambda<\lambda^*$. It is not a proof of the conjecture: the
+conjecture assumes only $\lambda<4/3$ and no a priori bound on $D$.
+
+Combining Corollary~\ref{cor:explicit} with the published estimates \eqref{eq:bernau} and \cite{kobos}, which supply
+the a priori bound, we obtain:
+
+\begin{corollary}[Linear stability]\label{cor:linear}
+Let $X$ be an $n$-dimensional real normed space with $\lambda(X)=1+\eps$.
+\begin{enumerate}
+\item[(a)] If $\eps\le160^{-8}$, then $1+\eps\le d(X,\linf{n})\le 1+2\eps+9\eps^2$.
+\item[(b)] If $n\eps\le35^{-3}$, then $1+\eps\le d(X,\linf{n})\le 1+2\eps+9\eps^2$.
+\end{enumerate}
+\end{corollary}
+
+Thus, in the real case, the optimal order in the stability problem is linear, with constants independent of the
+dimension: the first-order coefficient lies between $1$ and $2$. Part (a) holds in a range of $\eps$ that is
+independent of $n$ but extremely small, because it inherits the range of \eqref{eq:bernau}; part (b) holds in a much
+larger range in each fixed dimension. Neither range is the natural one, and the real content of this note is
+Theorem~\ref{thm:main}: any a priori bound $D<\Dp(\lambda)$ improves to $D\le \Dm(\lambda)$.
+
+\begin{remark}[The conjectured bound is not attained near $\lambda=1$]\label{rem:notsharp}
+Suppose \eqref{eq:dl} holds for a space $X$ with $1<\lambda<12/11$. A direct computation gives
+\[
+q_\lambda\!\Big(\frac{\lambda}{4-3\lambda}\Big)=\frac{2\lambda(\lambda-1)(11\lambda-12)}{(4-3\lambda)^2}<0,
+\]
+so $\lambda/(4-3\lambda)$ lies strictly between $\Dm(\lambda)$ and $\Dp(\lambda)$. Then $D<\Dp(\lambda)$, and
+Corollary~\ref{cor:gap} gives $D\le \Dm(\lambda)<\lambda/(4-3\lambda)$. So, for $1<\lambda<12/11$, the conjecture of
+\cite{dl} implies its own strict improvement to $\Dm(\lambda)=1+2\eps+O(\eps^2)$.
+\end{remark}
+
+We are not aware of Theorem~\ref{thm:main} or of a linear bound in the literature; the remark of Kobos quoted above
+suggests that it is new, but our search was limited to \cite{dl,kobos} and the abstracts of
+\cite{zippin1,zippin2,zippin3}. We would be grateful to be told of earlier sources.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+We first prove the inequality for subspaces of $\linf{N}$, and then pass to general spaces by approximation.
+For $V\subset\linf{N}$ we write $v(j)$ for the $j$-th coordinate of a vector $v\in V\subset\R^N$.
+
+\begin{lemma}[One step]\label{lem:step}
+Let $V\subset\linf{N}$ be a nonzero subspace of dimension $n$, with $\lambda=\lambda(V)$ and $D=d(V,\linf{n})$.
+Let $D'>D$ and $\lambda'>\lambda$ satisfy $D'<2$ and $D'\lambda'<2$. Then
+\[
+D\,(2-D'\lambda')\le\lambda'\,(2-D').
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a normalized basis.} Choose an isomorphism $T\colon V\to\linf{n}$ with $\|T\|\,\|T^{-1}\|<D'$ and put
+$S=\|T\|\,T^{-1}\colon\linf{n}\to V$. Then $\|S\|<D'$ and $\|Sx\|\ge\|x\|$ for all $x$. Let $s_i=Se_i$, so
+$\|s_i\|\ge1$. For every coordinate $j$, choosing signs $\sigma_i=\operatorname{sign}s_i(j)$ gives
+\[
+\sum_{i=1}^n|s_i(j)|=\Big(S\sum_i\sigma_ie_i\Big)(j)\le\|S\|<D'.
+\]
+Let $v_i=\pm s_i/\|s_i\|$, with the sign and an index $k_i\in\{1,\dots,N\}$ chosen so that $v_i(k_i)=1=\|v_i\|$.
+Since $\|s_i\|\ge1$,
+\begin{equation}\label{eq:v}
+|v_i(j)|\le1\quad\text{and}\quad\sum_{i=1}^n|v_i(j)|\le D'\qquad\text{for all } j .
+\end{equation}
+
+\emph{Step 2: a projection.} Choose a projection $P\colon\linf{N}\to V$ with $\|P\|<\lambda'$, with matrix
+$(p_{ab})$. Evaluating $P$ at sign vectors shows that every row satisfies
+\begin{equation}\label{eq:rows}
+\sum_{b=1}^N|p_{ab}|\le\|P\|<\lambda'.
+\end{equation}
+Since $Pv_i=v_i$, the $k_i$-th coordinate gives
+\begin{equation}\label{eq:peak}
+1=v_i(k_i)=\sum_bp_{k_ib}\,v_i(b)\le\sum_b|p_{k_ib}|\,|v_i(b)| .
+\end{equation}
+
+\emph{Step 3: thresholded weights.} Put $\theta=D'-1\in(0,1)$ and
+\[
+\alpha_i(j)=\frac{\max\{0,\ |v_i(j)|-\theta\}}{1-\theta}\in[0,1].
+\]
+We claim that $\sum_i\alpha_i(j)\le1$ for every $j$. Let $A=\{i:|v_i(j)|>\theta\}$. If $|A|\le1$ this is clear from
+$|v_i(j)|\le1$. If $|A|\ge2$, then by \eqref{eq:v}
+\[
+\sum_{i\in A}\big(|v_i(j)|-\theta\big)\le D'-2\theta=2-D'=1-\theta .
+\]
+
+\emph{Step 4: the diagonal dominates.} Let $m_i=\sum_j\alpha_i(j)\,|p_{k_ij}|$. Since
+$\alpha_i(j)\ge(|v_i(j)|-\theta)/(1-\theta)$, inequalities \eqref{eq:peak} and \eqref{eq:rows} give
+\[
+m_i\ \ge\ \frac{\sum_j|p_{k_ij}|\,|v_i(j)|-\theta\sum_j|p_{k_ij}|}{1-\theta}\ \ge\ \frac{1-\theta\lambda'}{1-\theta},
+\qquad\text{hence}\qquad
+2m_i-\lambda'\ \ge\ c:=\frac{2-D'\lambda'}{2-D'}>0 .
+\]
+
+\emph{Step 5: a new isomorphism.} Define $u_i\in\R^N$ by $u_i(j)=\alpha_i(j)\operatorname{sign}p_{k_ij}$, let
+$w_i=Pu_i\in V$, and let $L\colon\linf{n}\to V$ be given by $Lx=\sum_ix_iw_i=P\big(\sum_ix_iu_i\big)$.
+By Step~3, $\big|\sum_ix_iu_i(j)\big|\le\|x\|\sum_i\alpha_i(j)\le\|x\|$, so
+\[
+\|Lx\|\le\|P\|\,\|x\|\le\lambda'\|x\| .
+\]
+For the lower bound, fix $x$ and choose $i$ with $|x_i|=\|x\|$. The $k_i$-th coordinate of $w_i$ is
+$\sum_jp_{k_ij}u_i(j)=m_i$, and, using Step~3 and \eqref{eq:rows},
+\[
+\sum_{r\ne i}|w_r(k_i)|\le\sum_j|p_{k_ij}|\sum_{r\ne i}\alpha_r(j)\le\sum_j|p_{k_ij}|\,\big(1-\alpha_i(j)\big)\le\lambda'-m_i .
+\]
+Therefore
+\[
+\|Lx\|\ge|(Lx)(k_i)|\ge\|x\|\,m_i-\|x\|\,(\lambda'-m_i)=\|x\|\,(2m_i-\lambda')\ge c\,\|x\| .
+\]
+So $L$ is injective, hence an isomorphism of $\linf{n}$ onto $V$, with $\|L\|\le\lambda'$ and $\|L^{-1}\|\le1/c$.
+Consequently $D\le\lambda'/c$, which is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let first $X=V\subset\linf{N}$. If $D<2$ and $D\lambda<2$, Lemma~\ref{lem:step} applies to all $D'>D$ and
+$\lambda'>\lambda$ close enough to $D$ and $\lambda$; letting $D'\to D$ and $\lambda'\to\lambda$ gives
+\eqref{eq:main}.
+
+For a general $n$-dimensional $X$ and $\delta>0$, a finite set of functionals in the unit sphere of $X^*$ that norms
+every vector up to the factor $1+\delta$ embeds $X$ into some $\linf{N}$ with distortion at most $1+\delta$; let
+$V_\delta$ be the image. Since $\lambda(W)\le d(V,W)\,\lambda(V)$ for spaces of the same dimension \cite{wojtaszczyk}
+and the Banach--Mazur distance is submultiplicative, $\lambda(V_\delta)\to\lambda(X)$ and
+$d(V_\delta,\linf{n})\to d(X,\linf{n})$ as $\delta\to0$. The hypotheses $D<2$ and $D\lambda<2$ are open and
+\eqref{eq:main} is closed, so the inequality passes to the limit.
+\end{proof}
+
+\section{Proofs of the corollaries}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gap}]
+Since $\lambda\,\Dp(\lambda)=\tfrac12\big(2+\lambda+\sqrt{\Delta(\lambda)}\big)$ and
+$(2-\lambda)^2-\Delta(\lambda)=8\lambda(\lambda-1)\ge0$, we have $\lambda\,\Dp(\lambda)\le2$, and then
+$\Dp(\lambda)\le2$ because $\lambda\ge1$. If $D<\Dp(\lambda)$, then $D<2$ and $D\lambda<2$, so
+$q_\lambda(D)\ge0$ by Theorem~\ref{thm:main}. As $q_\lambda$ is negative strictly between its roots,
+$D\le \Dm(\lambda)$. Finally $\Dp(\lambda)\ge(2+\lambda)/(2\lambda)=1/\lambda+1/2>1/\lambda^*+1/2=\sqrt2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:explicit}]
+By Corollary~\ref{cor:gap}, $D\le \Dm(\lambda)$, and $\Dm(\lambda)\le B$ for every $B$ with $q_\lambda(B)\le0$.
+
+(a) Let $B=\lambda/(4-3\lambda)$. By the identity in Remark~\ref{rem:notsharp}, $q_\lambda(B)\le0$ for
+$1\le\lambda\le12/11$, with strict inequality for $1<\lambda<12/11$; at $\lambda=12/11$ one has
+$B=3/2=\Dp(\lambda)>\Dm(\lambda)$. For $12/11<\lambda<\lambda^*$, since $B$ increases with $\lambda$,
+\[
+\Dm(\lambda)\le\frac{2+\lambda}{2\lambda}=\frac1\lambda+\frac12<\frac{11}{12}+\frac12<\frac32<B .
+\]
+
+(b) With $\lambda=1+\eps$ one computes $q_\lambda(1+3\eps)=-\eps\,(1-12\eps-9\eps^2)$, which is $\le0$ for
+$\eps\le1/13$.
+
+(c) Similarly $q_\lambda(1+2\eps+9\eps^2)=-\eps^2\,(3-49\eps-117\eps^2-81\eps^3)$, which is $\le0$ for
+$\eps\le1/20$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:linear}]
+The lower bound is $D\ge\lambda$. If $\eps=0$ then $D=1$, so let $\eps>0$.
+
+(a) For $\eps\le160^{-8}$, estimate \eqref{eq:bernau} gives $D\le1+64\,\eps^{1/8}\le1+64/160=7/5<\sqrt2$. Since
+$\lambda<\lambda^*$ and $\eps\le1/20$, Corollary~\ref{cor:explicit}(c) applies.
+
+(b) If $n\eps\le35^{-3}$, then $\eps\le(2560n)^{-1}$ and $\lambda(X,Y)\le\lambda(X)=1+\eps$ for every superspace $Y$,
+so the theorem of \cite{kobos} gives $D<1+14(n\eps)^{1/3}\le1+14/35=7/5<\sqrt2$, and
+Corollary~\ref{cor:explicit}(c) applies again.
+\end{proof}
+
+\section{Remarks and questions}
+
+\begin{remark}
+The proof of Lemma~\ref{lem:step} uses a basis that is close to the unit vector basis of $\linf{n}$ only to locate,
+for each basis vector, a coordinate where it peaks and to control how much the others can be large there. The new
+basis is built from the columns of a projection of small norm, weighted by the thresholded profile of the old one.
+The construction in \cite{dl} also builds a basis from signed sums of groups of columns of a small-norm projection
+and uses diagonal dominance; the difference here is that the groups are replaced by weights read off an a priori
+near-isometry, which is what makes the argument independent of the codimension.
+\end{remark}
+
+\begin{question}
+Does $\lambda(X)<\lambda^*$ imply $d(X,\linf{n})<\Dp(\lambda)$? By Corollary~\ref{cor:gap} this would give
+$D\le \Dm(\lambda)$ for all $\lambda<\lambda^*$ with no a priori assumption, and it would follow from the conjecture of
+\cite{dl} for $\lambda<12/11$ (Remark~\ref{rem:notsharp}).
+\end{question}
+
+\begin{question}
+What is the optimal first-order coefficient? We have $1+\eps\le D\le1+2\eps+O(\eps^2)$ in the range of
+Corollary~\ref{cor:linear}.
+\end{question}
+
+\begin{question}
+Does Theorem~\ref{thm:main} hold for complex spaces? The proof above uses real signs in Steps~1, 2 and~5.
+\end{question}
+
+\section{Formal verification}
+
+The following statements have been formalized in Lean~4 with Mathlib and checked by the Lean kernel, depending only
+on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}: Lemma~\ref{lem:step};
+Theorem~\ref{thm:main} for nonzero subspaces of $\linf{N}$; Corollary~\ref{cor:gap}; Corollary~\ref{cor:explicit};
+and Corollary~\ref{cor:linear} in the conditional form in which the estimates \eqref{eq:bernau} and \cite{kobos} are
+hypotheses. The definitions of $\lambda(V,\linf{N})$ and $d(V,\linf{\dim V})$ in the Lean file are those of the
+formal statement of the conjecture of \cite{dl} on the Left to Solve project (problem \texttt{arxiv-2610.06141}),
+reproduced unchanged.
+
+Not formalized: the identity $\lambda(V)=\lambda(V,\linf{N})$, the approximation step in the proof of
+Theorem~\ref{thm:main} for general spaces, the inequality $D\ge\lambda$, and the theorems of Zippin--Bernau and Kobos
+themselves. The Lean file, the exact versions used and instructions for re-checking are in the repository
+\url{https://github.com/Volkopat/projection-constant-bootstrap}.
+
+\section*{AI declaration}
+
+The inequality, its proof and the Lean formalization were produced by an AI agent (Google Gemini, run through the
+Antigravity agent) operated by the author, working from the formal statement of the conjecture of \cite{dl}. A second
+AI system (Claude, Anthropic) independently re-checked the Lean file against the official statement, ran negative
+controls and a numerical test, compared the statements with the sources \cite{dl,kobos}, and drafted this exposition
+from the Lean proof. The author directed this work and is responsible for the text; no human mathematician has yet
+refereed the argument beyond the machine check described above.
+
+\begin{thebibliography}{99}
+
+\bibitem{bernau} S.~J.~Bernau, \emph{Small projections on $\ell_1(n)$}, Longhorn Notes, The University of Texas, 1983/84.
+
+\bibitem{dl} B.~Der\k{e}gowska and B.~Lewandowska, \emph{Projection constants and Banach--Mazur distance in codimension
+two}, arXiv:2610.06141, 2026.
+
+\bibitem{gkl} G.~Godefroy, N.~J.~Kalton and G.~Lancien, \emph{Subspaces of $c_0(\mathbb N)$ and Lipschitz isomorphisms},
+Geom. Funct. Anal. \textbf{10} (2000), 798--820.
+
+\bibitem{goodner} D.~B.~Goodner, \emph{Projections in normed linear spaces}, Trans. Amer. Math. Soc. \textbf{69} (1950),
+89--108.
+
+\bibitem{kelley} J.~L.~Kelley, \emph{Banach spaces with the extension property}, Trans. Amer. Math. Soc. \textbf{72}
+(1952), 323--326.
+
+\bibitem{kobos} T.~Kobos, \emph{A simple proof of the characterization of $\ell_\infty^n$ by norm-one projections and a
+stability estimate}, arXiv:2611.19902, 2026.
+
+\bibitem{nachbin} L.~Nachbin, \emph{A theorem of the Hahn--Banach type for linear transformations}, Trans. Amer. Math.
+Soc. \textbf{68} (1950), 28--46.
+
+\bibitem{ntj} N.~Tomczak-Jaegermann, \emph{Banach--Mazur Distances and Finite-Dimensional Operator Ideals}, Pitman
+Monographs and Surveys in Pure and Applied Mathematics, vol.~38, Longman Scientific \& Technical, Harlow, 1989.
+
+\bibitem{wojtaszczyk} P.~Wojtaszczyk, \emph{Banach Spaces for Analysts}, Cambridge Studies in Advanced Mathematics,
+vol.~25, Cambridge University Press, Cambridge, 1991.
+
+\bibitem{zippin1} M.~Zippin, \emph{The range of a projection of small norm in $\ell_1^n$}, Israel J. Math. \textbf{39}
+(1981), 349--358.
+
+\bibitem{zippin2} M.~Zippin, \emph{The finite-dimensional $P_\lambda$ spaces with small $\lambda$}, Israel J. Math.
+\textbf{39} (1981), 359--364.
+
+\bibitem{zippin3} M.~Zippin, \emph{Correction to ``The finite-dimensional $P_\lambda$ spaces with small $\lambda$''},
+Israel J. Math. \textbf{48} (1984), 255--256.
+
+\end{thebibliography}
+
+\end{document}

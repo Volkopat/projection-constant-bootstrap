@@ -1,0 +1,7 @@
+.lake/
+*.olean
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.xdv
+paper/*.toc

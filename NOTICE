@@ -1,0 +1,16 @@
+projection-constant-bootstrap
+Maintained by D. Patil (GitHub: Volkopat).
+
+Licensing of this repository
+----------------------------
+- ProjectionConstantLinear.lean: Apache License 2.0 (see LICENSE).
+  The definitions `projectionConstant` and `distanceToSupSpace` at the top of that file are reproduced unchanged from
+  statements/arxiv-2610.06141.lean in the Left to Solve repository
+  (https://github.com/lefttosolve2/open-math-agents, Apache License 2.0), where they were contributed by the GitHub
+  account AkiRA-COM-FP as the formal statement of Conjecture 1.1 of B. Deregowska and B. Lewandowska,
+  "Projection Constants and Banach-Mazur Distance in Codimension Two", arXiv:2610.06141. Everything below those two
+  definitions is original to this repository.
+- paper/main.tex, paper/main.pdf and README.md: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/ .
+
+The mathematical results quoted from other papers remain those of their authors; see the bibliography of the paper.

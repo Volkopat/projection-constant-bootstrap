@@ -1,0 +1,35 @@
+{
+  "title": "A quadratic inequality between the projection constant and the Banach-Mazur distance to l_infinity^n (preprint and Lean 4 formalization)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For an n-dimensional real normed space with absolute projection constant &lambda; and Banach-Mazur distance D to &#8467;<sub>&infin;</sub><sup>n</sup>, if D &lt; 2 and D&lambda; &lt; 2 then &lambda;D<sup>2</sup> &minus; (2 + &lambda;)D + 2&lambda; &ge; 0. For &lambda; &lt; (2 + 4&radic;2)/7 this excludes an interval of distances; in particular a space within distance &radic;2 of &#8467;<sub>&infin;</sub><sup>n</sup> satisfies D &le; 1 + 2&epsilon; + 6&epsilon;<sup>2</sup> + O(&epsilon;<sup>3</sup>), &epsilon; = &lambda; &minus; 1. With the published Zippin-Bernau estimate this gives a dimension-free linear stability bound for small &epsilon;.</p><p>The record contains the preprint (PDF and LaTeX) and a Lean 4 file, checked with Mathlib, proving the inequality for subspaces of &#8467;<sub>&infin;</sub><sup>N</sup> and its elementary consequences. The conjecture of Der&#281;gowska and Lewandowska (arXiv:2610.06141) is not proved. The proofs were produced by AI agents operated by the author and checked by the Lean kernel; novelty has not been confirmed by a specialist.</p>",
+  "creators": [
+    {
+      "name": "Patil, D.",
+      "orcid": "0009-0003-6878-1712"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "notes": "The Lean file is under the Apache License 2.0; the paper and README are under CC BY 4.0. See NOTICE.",
+  "keywords": [
+    "projection constant",
+    "Banach-Mazur distance",
+    "finite-dimensional Banach spaces",
+    "Lean 4",
+    "Mathlib",
+    "formal proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2610.06141",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2611.19902",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
+}
