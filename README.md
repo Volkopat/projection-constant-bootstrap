@@ -83,7 +83,8 @@ Use the "Cite this repository" button, or:
 ```
 
 DOI for all versions: [10.5281/zenodo.24732019](https://doi.org/10.5281/zenodo.24732019). DOI for release v1.0.0:
-[10.5281/zenodo.24732020](https://doi.org/10.5281/zenodo.24732020).
+[10.5281/zenodo.24732020](https://doi.org/10.5281/zenodo.24732020). The same release with the paper as a separate
+PDF file on Zenodo: [10.5281/zenodo.24736732](https://doi.org/10.5281/zenodo.24736732).
 
 ## Authors and how the result was produced
 
